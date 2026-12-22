@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root=process.env.IOI_PROJECT_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(root,'outputs');
+const w=await SpreadsheetFile.importXlsx(await FileBlob.load(path.join(out,'Industrial_Operations_Intelligence.xlsx')));
+const s=w.worksheets.getItem('09_EXECUTIVE_DASHBOARD');
+w.recalculate();
+const top=s.getRange('I51:J55').values;
+if(String(top[1][0])!=='85123A'||Math.abs(top[1][1]-99790.93)>1e-6)throw Error('Final ranking mismatch');
+console.log('Final saved Top 5',JSON.stringify(top));
+s.getRange('A49:P61').values;
+const png=await w.render({sheetName:s.name,range:'A1:P64',scale:1.5,format:'png'});
+await fs.writeFile(path.join(out,'09_EXECUTIVE_DASHBOARD.png'),new Uint8Array(await png.arrayBuffer()));
+console.log('Final saved workbook preview rendered');

@@ -1,0 +1,10 @@
+// Paste individually as measures into Power Pivot. FactTransactions must be the accepted paid view.
+Gross Revenue := CALCULATE(SUM(FactTransactions[RevenueGBP]), FactTransactions[Quantity] > 0)
+Return Credits := -CALCULATE(SUM(FactTransactions[RevenueGBP]), FactTransactions[Quantity] < 0)
+Net Revenue := SUM(FactTransactions[RevenueGBP])
+Order Count := CALCULATE(DISTINCTCOUNT(FactTransactions[InvoiceNo]), FactTransactions[Quantity] > 0)
+Net AOV := DIVIDE([Net Revenue], [Order Count])
+Credit Rate := DIVIDE([Return Credits], [Gross Revenue])
+Units Sold := CALCULATE(SUM(FactTransactions[Quantity]), FactTransactions[Quantity] > 0)
+Returned Units := -CALCULATE(SUM(FactTransactions[Quantity]), FactTransactions[Quantity] < 0)
+// No actual profit or inventory-turnover measure is claimed: source cost and stock are absent.

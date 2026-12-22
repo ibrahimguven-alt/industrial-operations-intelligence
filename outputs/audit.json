@@ -1,0 +1,40 @@
+{
+  "raw_rows": 541909,
+  "accepted_rows": 534129,
+  "exact_duplicates": 5268,
+  "excluded_counts": {
+    "accepted": 534129,
+    "exact_duplicate": 5268,
+    "nonpositive_price": 2512
+  },
+  "missing_customer_rows": 135080,
+  "missing_description_rows": 1454,
+  "accepted_negative_rows": 9251,
+  "accepted_cancellations": 9251,
+  "nonstandard_code_rows": 2995,
+  "extreme_quantity_rows": 5,
+  "description_conflict_skus": 212,
+  "gross_gbp": 10642110.804000001,
+  "returns_gbp": 893979.73,
+  "net_gbp": 9748131.074,
+  "orders": 19960,
+  "products": 3828,
+  "planning_products": 3775,
+  "planning_excluded_extreme_rows": 1,
+  "duplicate_net_sensitivity_gbp": 21740.980000000003,
+  "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "reconciliation_error": -1.862645149230957e-09,
+  "training_end": "2011-07-17",
+  "validation_start": "2011-07-18",
+  "validation_end": "2011-09-11",
+  "test_start": "2011-09-12",
+  "test_end": "2011-12-04",
+  "methods_selected": {
+    "MA28": 12,
+    "CrostonSBA": 8,
+    "SeasonalNaive7": 4,
+    "MA7": 4,
+    "SES0.3": 1,
+    "SES0.5": 1
+  }
+}

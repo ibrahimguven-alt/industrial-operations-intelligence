@@ -1,0 +1,362 @@
+{
+  "tests": [
+    {
+      "name": "All-time SKU 1",
+      "passed": true,
+      "detail": "[22423,164459.49000000002]"
+    },
+    {
+      "name": "All-time revenue 1",
+      "passed": true,
+      "detail": "164459.49000000002 vs 164459.49000000002"
+    },
+    {
+      "name": "All-time SKU 2",
+      "passed": true,
+      "detail": "[\"85123A\",99790.93000000001]"
+    },
+    {
+      "name": "All-time revenue 2",
+      "passed": true,
+      "detail": "99790.93000000001 vs 99790.93000000001"
+    },
+    {
+      "name": "All-time SKU 3",
+      "passed": true,
+      "detail": "[47566,98243.87999999999]"
+    },
+    {
+      "name": "All-time revenue 3",
+      "passed": true,
+      "detail": "98243.87999999999 vs 98243.87999999999"
+    },
+    {
+      "name": "All-time SKU 4",
+      "passed": true,
+      "detail": "[\"85099B\",92175.79]"
+    },
+    {
+      "name": "All-time revenue 4",
+      "passed": true,
+      "detail": "92175.79 vs 92175.79"
+    },
+    {
+      "name": "All-time SKU 5",
+      "passed": true,
+      "detail": "[23084,66661.63]"
+    },
+    {
+      "name": "All-time revenue 5",
+      "passed": true,
+      "detail": "66661.63 vs 66661.63"
+    },
+    {
+      "name": "January SKU 1",
+      "passed": true,
+      "detail": "[\"85123A\",15227.3]"
+    },
+    {
+      "name": "January revenue 1",
+      "passed": true,
+      "detail": "15227.3 vs 15227.3"
+    },
+    {
+      "name": "January SKU 2",
+      "passed": true,
+      "detail": "[22423,11742.5]"
+    },
+    {
+      "name": "January revenue 2",
+      "passed": true,
+      "detail": "11742.5 vs 11742.5"
+    },
+    {
+      "name": "January SKU 3",
+      "passed": true,
+      "detail": "[21108,6870.410000000001]"
+    },
+    {
+      "name": "January revenue 3",
+      "passed": true,
+      "detail": "6870.410000000001 vs 6870.410000000001"
+    },
+    {
+      "name": "January SKU 4",
+      "passed": true,
+      "detail": "[22470,5600.610000000001]"
+    },
+    {
+      "name": "January revenue 4",
+      "passed": true,
+      "detail": "5600.610000000001 vs 5600.610000000001"
+    },
+    {
+      "name": "January SKU 5",
+      "passed": true,
+      "detail": "[79321,5580.9800000000005]"
+    },
+    {
+      "name": "January revenue 5",
+      "passed": true,
+      "detail": "5580.9800000000005 vs 5580.9800000000005"
+    },
+    {
+      "name": "AX class SKU 1",
+      "passed": true,
+      "detail": "[20725,35007.66]"
+    },
+    {
+      "name": "AX class revenue 1",
+      "passed": true,
+      "detail": "35007.66 vs 35007.66"
+    },
+    {
+      "name": "AX class SKU 2",
+      "passed": true,
+      "detail": "[21931,30161.68]"
+    },
+    {
+      "name": "AX class revenue 2",
+      "passed": true,
+      "detail": "30161.68 vs 30161.68"
+    },
+    {
+      "name": "AX class SKU 3",
+      "passed": true,
+      "detail": "[22355,29140.559999999998]"
+    },
+    {
+      "name": "AX class revenue 3",
+      "passed": true,
+      "detail": "29140.559999999998 vs 29140.559999999998"
+    },
+    {
+      "name": "AX class SKU 4",
+      "passed": true,
+      "detail": "[22457,27839.009999999995]"
+    },
+    {
+      "name": "AX class revenue 4",
+      "passed": true,
+      "detail": "27839.009999999995 vs 27839.009999999995"
+    },
+    {
+      "name": "AX class SKU 5",
+      "passed": true,
+      "detail": "[22697,22362.450000000004]"
+    },
+    {
+      "name": "AX class revenue 5",
+      "passed": true,
+      "detail": "22362.450000000004 vs 22362.450000000004"
+    },
+    {
+      "name": "One SKU SKU 1",
+      "passed": true,
+      "detail": "[47566,98243.87999999999]"
+    },
+    {
+      "name": "One SKU revenue 1",
+      "passed": true,
+      "detail": "98243.87999999999 vs 98243.87999999999"
+    },
+    {
+      "name": "One SKU empty 2",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "One SKU empty 3",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "One SKU empty 4",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "One SKU empty 5",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "NN class SKU 1",
+      "passed": true,
+      "detail": "[22275,527.85]"
+    },
+    {
+      "name": "NN class revenue 1",
+      "passed": true,
+      "detail": "527.85 vs 527.85"
+    },
+    {
+      "name": "NN class SKU 2",
+      "passed": true,
+      "detail": "[\"84963A\",171.8]"
+    },
+    {
+      "name": "NN class revenue 2",
+      "passed": true,
+      "detail": "171.8 vs 171.8"
+    },
+    {
+      "name": "NN class SKU 3",
+      "passed": true,
+      "detail": "[82615,91.8]"
+    },
+    {
+      "name": "NN class revenue 3",
+      "passed": true,
+      "detail": "91.8 vs 91.8"
+    },
+    {
+      "name": "NN class SKU 4",
+      "passed": true,
+      "detail": "[20878,30]"
+    },
+    {
+      "name": "NN class revenue 4",
+      "passed": true,
+      "detail": "30 vs 30"
+    },
+    {
+      "name": "NN class SKU 5",
+      "passed": true,
+      "detail": "[84854,24.75]"
+    },
+    {
+      "name": "NN class revenue 5",
+      "passed": true,
+      "detail": "24.75 vs 24.75"
+    },
+    {
+      "name": "Reversed date empty 1",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "Reversed date empty 2",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "Reversed date empty 3",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "Reversed date empty 4",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "Reversed date empty 5",
+      "passed": true,
+      "detail": "[\"\",\"\"]"
+    },
+    {
+      "name": "Invalid date range visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Scenario 1 objective unchanged",
+      "passed": true,
+      "detail": "83005.4039722342 vs 83005.4039722342"
+    },
+    {
+      "name": "Scenario 1 saving",
+      "passed": true,
+      "detail": "0.1242977037438836 vs 0.1242977037438836"
+    },
+    {
+      "name": "Scenario 1 unit fill",
+      "passed": true,
+      "detail": "0.7159657875980043 vs 0.7159657875980043"
+    },
+    {
+      "name": "Scenario 1 budget usage",
+      "passed": true,
+      "detail": "0.9999999997384925 vs 0.9999999997384925"
+    },
+    {
+      "name": "Scenario 1 capacity usage",
+      "passed": true,
+      "detail": "0.9997938061558898 vs 0.9997938061558898"
+    },
+    {
+      "name": "Scenario 2 objective unchanged",
+      "passed": true,
+      "detail": "163729.85838858184 vs 163729.85838858184"
+    },
+    {
+      "name": "Scenario 2 saving",
+      "passed": true,
+      "detail": "0.0673616321753045 vs 0.06736163217530419"
+    },
+    {
+      "name": "Scenario 2 unit fill",
+      "passed": true,
+      "detail": "0.5438200269842202 vs 0.5438200269842202"
+    },
+    {
+      "name": "Scenario 2 budget usage",
+      "passed": true,
+      "detail": "0.9999999952098945 vs 0.9999999952098947"
+    },
+    {
+      "name": "Scenario 2 capacity usage",
+      "passed": true,
+      "detail": "0.9998850423700977 vs 0.9998850423700976"
+    },
+    {
+      "name": "Scenario 3 objective unchanged",
+      "passed": true,
+      "detail": "89534.97020641103 vs 89534.97020641103"
+    },
+    {
+      "name": "Scenario 3 saving",
+      "passed": true,
+      "detail": "0.027530840574595154 vs 0.027530840574595306"
+    },
+    {
+      "name": "Scenario 3 unit fill",
+      "passed": true,
+      "detail": "0.75 vs 0.75"
+    },
+    {
+      "name": "Scenario 3 budget usage",
+      "passed": true,
+      "detail": "0.9258596402585565 vs 0.9258596402585564"
+    },
+    {
+      "name": "Scenario 3 capacity usage",
+      "passed": true,
+      "detail": "0.6944444444444444 vs 0.6944444444444443"
+    },
+    {
+      "name": "Saving hidden after changed input",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Saving hidden after infeasible decision",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Financial net unchanged",
+      "passed": true,
+      "detail": "9748131.074000012 vs 9748131.074"
+    },
+    {
+      "name": "No formula errors",
+      "passed": true,
+      "detail": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+    }
+  ],
+  "passed": 71,
+  "failed": 0,
+  "nativeDesktopTested": false
+}

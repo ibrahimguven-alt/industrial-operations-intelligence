@@ -1,0 +1,90 @@
+{
+  "modern": {
+    "filter": [
+      [
+        22423
+      ]
+    ],
+    "let": [
+      [
+        0.00000897227437235415
+      ]
+    ]
+  },
+  "tests": [
+    {
+      "name": "net reconciliation",
+      "actual": 9748131.074000012,
+      "expected": 9748131.074,
+      "passed": true
+    },
+    {
+      "name": "normal cost",
+      "actual": 83005.4039722342,
+      "expected": 83005.4039722342,
+      "passed": true
+    },
+    {
+      "name": "scenario 1 optimized",
+      "actual": 83005.4039722342,
+      "expected": 83005.4039722342,
+      "passed": true
+    },
+    {
+      "name": "scenario 1 baseline",
+      "actual": 94787.24028372038,
+      "expected": 94787.24028372038,
+      "passed": true
+    },
+    {
+      "name": "scenario 2 optimized",
+      "actual": 163729.85838858184,
+      "expected": 163729.85838858184,
+      "passed": true
+    },
+    {
+      "name": "scenario 2 baseline",
+      "actual": 175555.5679855512,
+      "expected": 175555.56798555114,
+      "passed": true
+    },
+    {
+      "name": "scenario 3 optimized",
+      "actual": 89534.97020641103,
+      "expected": 89534.97020641103,
+      "passed": true
+    },
+    {
+      "name": "scenario 3 baseline",
+      "actual": 92069.7271873525,
+      "expected": 92069.72718735252,
+      "passed": true
+    },
+    {
+      "name": "month filter",
+      "actual": 558448.5599999976,
+      "expected": 558448.5599999999,
+      "passed": true
+    },
+    {
+      "name": "product filter",
+      "actual": 98243.87999999999,
+      "expected": 98243.88,
+      "passed": true
+    },
+    {
+      "name": "class filter",
+      "actual": 188376.97999999998,
+      "expected": 188376.98,
+      "passed": true
+    },
+    {
+      "name": "input staleness guard",
+      "passed": true
+    },
+    {
+      "name": "SES alpha recalculation",
+      "passed": true
+    }
+  ]
+}

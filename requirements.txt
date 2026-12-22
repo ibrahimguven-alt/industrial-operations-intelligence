@@ -1,0 +1,7 @@
+# Versions used for the delivered analysis and documentation.
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+openpyxl==3.1.5
+reportlab==4.4.9
+# Workbook builder additionally requires the environment-provided @oai/artifact-tool JS runtime.

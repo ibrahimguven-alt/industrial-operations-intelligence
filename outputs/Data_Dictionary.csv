@@ -1,0 +1,69 @@
+﻿Field,Layer,Type,Unit,Definition,Provenance
+InvoiceNo,source,text,invoice,Invoice key; C prefix indicates cancellation,UCI
+StockCode,source,text,SKU,Product key; do not merge by Description,UCI
+Description,source,text,line,May be missing/conflicting; display map uses modal accepted text,UCI
+Quantity,source,integer,units,Positive sale; negative credit/cancellation,UCI
+InvoiceDate,source,datetime,source-local,Naive source time; no timezone conversion,UCI
+UnitPrice,source,decimal,GBP/unit,Paid view requires >0,UCI
+CustomerID,source,nullable identifier,customer,Missing values retained for revenue,UCI
+Country,source,text,country,Trimmed upper-case label,UCI
+SourceRow,audit,integer,row,"Original XLSX row index, header row1",derived
+AuditStatus,audit,category,row,First-match exclusion or accepted,derived
+ExactDuplicate,audit,boolean,row,All original8 fields equal; retain first,assumption
+IsCancellation,audit,boolean,row,InvoiceNo starts with C,derived
+IsStockItem,audit,boolean,SKU,Regex merchandise scope; not validated catalog taxonomy,assumption
+ExtremeQuantity,audit,boolean,row,"Absolute quantity >10000; financial retained, planning excluded",assumption
+RevenueGBP,derived,decimal,GBP,"Quantity×UnitPrice, signed",derived
+GrossGBP,derived,decimal,GBP,Positive paid line revenue sum,derived
+ReturnsGBP,derived,decimal,GBP,Absolute negative paid line revenue sum,derived
+NetGBP,derived,decimal,GBP,Gross minus credits,derived
+Orders,derived,integer,invoices,Distinct positive-sale invoices; product counts not additive,derived
+AOV_GBP,derived,decimal,GBP/invoice,Net revenue / positive-sale invoice count,derived
+PlanGrossGBP,planning,decimal,GBP,Paid merchandise gross in complete weeks minus extreme rule,derived
+WeeklyMean,planning,decimal,units/week,52-week mean with explicit zeros,derived
+WeeklyStd,planning,decimal,units/week,Sample SD (ddof1),derived
+CV,planning,decimal,ratio,WeeklyStd/WeeklyMean; NN outside scope,derived
+ABC,planning,category,SKU,Prior cumulative revenue share80/95 thresholds,assumption
+XYZ,planning,category,SKU,CV .5/1 thresholds,assumption
+DailyForecast,forecast,decimal,units/day,Final observed-history selected-method planning rate,model
+TestMAE,forecast,decimal,units/day,Mean absolute error over84 held-out days,model
+TestRMSE,forecast,decimal,units/day,Square root of mean squared error,model
+TestWAPE,forecast,decimal,ratio,Absolute error sum / actual demand sum; NA if zero,model
+CostGBP,simulation,decimal,GBP/unit,Weighted selling price × cost ratio .55,simulated
+LeadMean,simulation,decimal,days,"Mean7days; inventory only, separate coarse arrival period",simulated
+LeadStd,simulation,decimal,days,Lead SD2days; independent uncertainty assumption,simulated
+InitialStock,simulation,integer,units,Rounded 7 days forecast; editable,simulated
+Cube_m3,simulation,decimal,m3/unit,"Deterministic .002-.005, unmeasured",simulated
+EOQ,policy,decimal,units/order,"sqrt(2DS/H), theoretical",model
+SafetyStock,policy,decimal,units,Independent daily and lead-time variance buffer,model
+ROP,policy,decimal,units,Forecast lead demand + safety stock,model
+Turnover_Model,policy,decimal,turns/year,Annualized forecast / modeled average stock; not observed,model
+AnnualCarryGBP,policy,decimal,GBP/year,Modeled average stock×unit cost×annual holding rate,model
+MarginProxy,simulation,decimal,ratio,1-simulated cost/selling price; not actual profitability,simulated
+Order_q,decision,integer,units,Single replenishment purchase quantity,optimized
+End1_End2,decision,continuous,units,End-of-period physical inventory,optimized
+Lost1_Lost2,decision,continuous,units,"Lost sales, bounded0 to demand; not backlog",optimized
+BudgetGBP,simulation,decimal,GBP,72% of normal purchase requirement,simulated
+Capacity_m3,simulation,decimal,m3,72% of normal peak inventory requirement,simulated
+Hold14GBP,simulation,decimal,GBP/unit/period,Cost×annual rate×14/365; end inventory proxy,simulated
+PenaltyGBP,simulation,decimal,GBP/unit,2×selling price for lost sales,simulated
+Saving,model,decimal,ratio,(BaselineCost-OptimizedCost)/BaselineCost under same scenario,model
+Demand1_Demand2,simulation,integer,units/14days,"Positive-half-up base rate×14, then scenario factor; one-unit residual-demand stress floor, not observed demand",simulated
+Month,derived,text,YYYY-MM,Calendar bucket; first/last source months partial,derived
+SelectedNetGBP,derived,decimal,GBP,Sum of SKU month columns in dashboard-selected inclusive month interval,derived
+RevenueShare,planning,decimal,ratio,Planning SKU gross / all planning gross,derived
+PriorCumulative,planning,decimal,ratio,Share of preceding ranked merchandise SKUs; determines ABC boundary crossing,derived
+ZeroWeekShare,planning,decimal,ratio,Share of52 complete weeks with no recorded positive demand,derived
+Split,forecast,category,day,"Train224 days / validation56 / test84, chronological",derived
+DailyStd_DailyMean,planning,decimal,units/day,"364-calendar-day sample SD and mean, including explicit no-sale zeros",derived
+InDateRange,derived,integer,flag,Monthly1/0 dashboard date inclusion; all-product invoice count scope,derived
+Health,policy,category,SKU,Simulated initial stock compared with modeled ROP,model
+Baseline_q,simulation,integer,units,Saved uniform-fill allocation under common budget and receipt capacity,simulated
+Balance1_Balance2,audit,decimal,units,End-start-receipts-lost+demand; must be zero,derived
+Peak1_Peak2,model,decimal,m3,Receipt-time physical warehouse volume before period demand,model
+UnitFillRate,model,decimal,ratio,"1 - two-period lost units / two-period demand; quantity service, not order fill or service probability",simulated
+BudgetUtilization,model,decimal,ratio,Active order purchase GBP / active scenario budget GBP,simulated
+CapacityUtilization,model,decimal,ratio,Maximum receipt-time inventory volume / active scenario capacity,simulated
+Top5Filtered,dashboard,ranked list,SKU and GBP,"Positive net merchandise sales descending within selected month range, class and product; dynamic FILTER/SORT",derived
+SavingDisplayGuard,dashboard,status,flag,Show saving only for feasible decisions with unchanged saved drivers; otherwise Re-solve,derived
+DateRangeGuard,dashboard,status,flag,Start > end month gives visible Check dates and no ranking; financial source selected totals zero,derived
